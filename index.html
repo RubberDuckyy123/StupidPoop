@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sussy</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @keyframes PoopFall {
+            from {bottom: 120%;}
+            to {bottom: 25%;}
+        }
+
+        #Text {
+            position: absolute;
+            font-size: clamp(2rem, 10vw, 4rem);
+            text-align: center;
+            top: 25%;
+            left: 50%;
+            transform: translateX(-50%);
+            visibility: hidden;
+        }
+
+        #FallingPoo {
+            position: absolute;
+            left: 50%;
+            bottom: 120%;
+            transform: translateX(-50%) rotate(90deg);
+        }
+
+        #FinalPoo {
+            position: absolute;
+            left: 50%;
+            bottom: 17.5%;
+            transform: translateX(-50%);    
+            width: 40vw;
+            max-width: 250px;
+            height: auto;
+            visibility: hidden;
+        }
+
+        .Falling {
+            bottom: 25%;
+            animation-name: PoopFall;
+            animation-duration: 2s;
+            animation-timing-function: ease-in;        
+        }
+
+        #Start {
+            position: absolute;
+            width: 50vw;
+            aspect-ratio: 1/1;
+            border: 10px solid black;
+            border-radius: 99999px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            background-color: red;
+        }
+    </style>
+</head>
+<body>
+    <button id="Start">Click!!</button>
+    <h1 id="Text">YOU'RE SUSSY!!!</h1>
+    <img id="FallingPoo"  src="FallingPoo.png">
+    <img id="FinalPoo" src="Poo.png">
+    <script>
+        const FallingPoo = document.getElementById("FallingPoo")
+        const FinalPoo = document.getElementById("FinalPoo")
+        const Button = document.getElementById("Start")
+        const Text = document.getElementById("Text")
+
+        let audioCtx
+        let buffer
+
+        Button.addEventListener("click", () => {
+            audioCtx = new AudioContext()
+
+            fetch("fart.wav")
+            .then(res => res.arrayBuffer())
+            .then(data => audioCtx.decodeAudioData(data))
+            .then(decoded => {
+                buffer = decoded;
+            });
+            Button.style.visibility = "hidden"
+            FallingPoo.style.bottom = "25%"
+            FallingPoo.classList.add("Falling")
+        })
+        FallingPoo.addEventListener("animationend", () => {
+            playSound()
+            FallingPoo.style.visibility = "hidden"
+            FinalPoo.style.visibility = "visible"
+            Text.style.visibility = "visible"
+            setTimeout(() => {
+                Text.textContent = "HAPPY EASTER!!"
+            }, 4000)
+        })
+
+        function playSound() {
+            const source = audioCtx.createBufferSource();
+            source.buffer = buffer;
+            source.connect(audioCtx.destination);
+            source.start(0); // plays immediately
+        }
+    </script>
+</body>
